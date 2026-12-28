@@ -113,13 +113,13 @@ export function TopBar({
       </div>
 
       {/* Right: Primary simple actions */}
-      <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
         <button
           type="button"
           onClick={onNewFile}
           title="Create a new code file"
           aria-label="New file"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white sm:inline-flex"
         >
           <FilePlus2 className="h-4 w-4" />
           <span className="hidden md:inline">New</span>
@@ -130,7 +130,7 @@ export function TopBar({
           onClick={onSave}
           title="Save a checkpoint (Ctrl/Cmd + S). Drafts also auto-save locally."
           aria-label={isDirty ? 'Save unsaved changes' : 'Save file'}
-          className="relative inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="relative inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white sm:h-9 sm:w-auto sm:px-2.5"
         >
           {showSavedFeedback ? (
             <>
@@ -156,7 +156,7 @@ export function TopBar({
           onClick={onOpenExamples}
           title="Browse beginner coding examples"
           aria-label="Open example code library"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white sm:h-9 sm:w-auto sm:px-2.5"
         >
           <BookOpen className="h-4 w-4" />
           <span className="hidden lg:inline">Examples</span>
@@ -167,7 +167,7 @@ export function TopBar({
           onClick={onOpenSettings}
           title="Editor settings"
           aria-label="Open editor settings"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white sm:h-9 sm:w-9"
         >
           <Settings className="h-4 w-4" />
         </button>
@@ -177,7 +177,7 @@ export function TopBar({
           onClick={onOpenHelp}
           title="Welcome guide & how to run code"
           aria-label="Open help guide"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white sm:h-9 sm:w-9"
         >
           <HelpCircle className="h-4 w-4" />
         </button>
@@ -187,7 +187,7 @@ export function TopBar({
           onClick={onToggleTheme}
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white sm:h-9 sm:w-9"
         >
           {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
