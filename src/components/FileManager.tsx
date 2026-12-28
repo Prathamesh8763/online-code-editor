@@ -365,8 +365,9 @@ export function FileManager({
         })}
       </ul>
 
-      <div className="border-t border-slate-200 px-3 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        Drafts auto-save locally in your browser.
+      <div className="flex items-center justify-between border-t border-slate-200 px-3 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <span>Auto-saved locally</span>
+        <span className="font-semibold text-neutral-700 dark:text-neutral-300">CodeKarle</span>
       </div>
     </aside>
   );

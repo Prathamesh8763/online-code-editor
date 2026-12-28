@@ -1,7 +1,8 @@
-import { Code2, Play, X } from 'lucide-react';
+import { Play, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { BACKEND_LANGUAGES, BROWSER_LANGUAGES } from '../data/languages';
 import type { LanguageId } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface WelcomeModalProps {
   open: boolean;
@@ -35,12 +36,10 @@ export function WelcomeModal({ open, onStartLanguage, onClose }: WelcomeModalPro
       >
         <div className="flex items-start justify-between border-b border-slate-200 px-6 py-5 dark:border-slate-700">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Code2 className="h-5 w-5" />
-            </div>
+            <BrandLogo size={40} />
             <div>
               <h2 id="welcome-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Welcome to StartCode
+                Welcome to CodeKarle
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 A simple place to learn and practice coding in your browser.

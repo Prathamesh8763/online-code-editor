@@ -2,7 +2,8 @@ import { getStarterCode } from '../data/examples';
 import { LANGUAGE_MAP } from '../data/languages';
 import type { CodeFile, EditorSettings, LanguageId, WorkspaceState } from '../types';
 
-export const STORAGE_KEY = 'startcode_state_v1';
+export const STORAGE_KEY = 'codekarle_state_v1';
+const LEGACY_STORAGE_KEY = 'startcode_state_v1';
 export const MAX_UPLOAD_BYTES = 512 * 1024; // 512 KB max for localStorage safety
 
 export function ensureFileExtension(rawName: string, language: LanguageId): string {
@@ -112,7 +113,14 @@ function isValidFile(val: unknown): val is CodeFile {
 
 export function loadWorkspace(): WorkspaceState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      // One-time migration from previous storage key so existing users keep their files.
+      raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        window.localStorage.setItem(STORAGE_KEY, raw);
+      }
+    }
     if (!raw) return createDefaultWorkspace();
 
     const parsed: unknown = JSON.parse(raw);

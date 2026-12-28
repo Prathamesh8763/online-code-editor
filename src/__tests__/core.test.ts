@@ -87,6 +87,19 @@ describe('storage & filename helpers', () => {
     expect(ws2.files.length).toBeGreaterThan(0);
   });
 
+  it('migrates legacy startcode_state_v1 workspace data into codekarle_state_v1', () => {
+    const legacy = loadWorkspace();
+    legacy.settings.theme = 'dark';
+    legacy.hasSeenWelcome = true;
+    window.localStorage.clear();
+    window.localStorage.setItem('startcode_state_v1', JSON.stringify(legacy));
+
+    const migrated = loadWorkspace();
+    expect(migrated.settings.theme).toBe('dark');
+    expect(migrated.hasSeenWelcome).toBe(true);
+    expect(window.localStorage.getItem(STORAGE_KEY)).not.toBeNull();
+  });
+
   it('round-trips valid workspace state and clamps invalid font size', () => {
     const initial = loadWorkspace();
     initial.settings.theme = 'dark';

@@ -1,14 +1,19 @@
-# StartCode — Beginner-Friendly Online Code Editor
+<p>
+  <img src="public/logo-wordmark.svg" alt="CodeKarle" width="210" />
+</p>
+
+# CodeKarle — Beginner-Friendly Online Code Editor
 
 A lightweight, distraction-free online code editor designed for beginners, students, and anyone learning programming directly in the browser.
 
+**Live Demo:** https://online-code-editor-eta-dun.vercel.app  
 **Core workflow:** `Select Language → Write Code → Click Run → See Output`
 
 ## Screenshots
 
 | Light Mode — JavaScript Workspace | Dark Mode — Python (Pyodide) Execution |
 | :---: | :---: |
-| ![StartCode Light Mode JavaScript Workspace](docs/screenshots/light-mode-js.png) | ![StartCode Dark Mode Python Output](docs/screenshots/dark-mode-python.png) |
+| ![CodeKarle Light Mode JavaScript Workspace](docs/screenshots/light-mode-js.png) | ![CodeKarle Dark Mode Python Output](docs/screenshots/dark-mode-python.png) |
 
 ## Main Features
 
@@ -43,7 +48,7 @@ A lightweight, distraction-free online code editor designed for beginners, stude
 - **Code Editor:** CodeMirror 6 (`@codemirror/*` language packs & One Dark theme)
 - **Browser Runtimes:** Web Workers, sandboxed `<iframe>`, Pyodide (Python WASM), sql.js (SQLite WASM)
 - **Testing:** Vitest + jsdom
-- **Storage:** Browser `localStorage` (`startcode_state_v1`)
+- **Storage:** Browser `localStorage` (`codekarle_state_v1`, auto-migrates legacy `startcode_state_v1`)
 
 ## Installation & Running Locally
 

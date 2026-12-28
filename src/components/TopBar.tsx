@@ -1,7 +1,6 @@
 import {
   BookOpen,
   Check,
-  Code2,
   FilePlus2,
   HelpCircle,
   Moon,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BACKEND_LANGUAGES, BROWSER_LANGUAGES, LANGUAGE_MAP } from '../data/languages';
 import type { LanguageId, ThemeMode } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface TopBarProps {
   activeLanguage: LanguageId;
@@ -61,13 +61,8 @@ export function TopBar({
           <PanelLeft className="h-4 w-4" />
         </button>
 
-        <div className="hidden items-center gap-2 sm:flex">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-            <Code2 className="h-4 w-4" />
-          </div>
-          <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
-            StartCode
-          </span>
+        <div className="hidden items-center sm:flex">
+          <BrandLogo size={32} showWordmark />
         </div>
 
         <div className="hidden h-5 w-px bg-slate-200 dark:bg-slate-700 sm:block" />

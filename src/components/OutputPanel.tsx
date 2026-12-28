@@ -81,11 +81,11 @@ export function OutputPanel({
     }
     if (!result) {
       return langMeta.executionMode === 'backend' ? (
-        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
           Backend required
         </span>
       ) : (
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
           Ready
         </span>
       );
@@ -93,31 +93,31 @@ export function OutputPanel({
     switch (result.status) {
       case 'ok':
         return (
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
             Done ({result.durationMs} ms)
           </span>
         );
       case 'error':
         return (
-          <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
             Error
           </span>
         );
       case 'timeout':
         return (
-          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
             Timed out
           </span>
         );
       case 'stopped':
         return (
-          <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             Stopped
           </span>
         );
       case 'backend-required':
         return (
-          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
             Backend not configured
           </span>
         );
@@ -130,8 +130,8 @@ export function OutputPanel({
       className="flex h-full min-h-0 min-w-0 flex-col bg-white dark:bg-slate-950"
     >
       {/* Execution header bar */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2">
+      <div className="flex h-12 shrink-0 items-center justify-between gap-2 overflow-hidden border-b border-slate-200 bg-slate-50 px-3 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex min-w-0 items-center gap-2">
           {isRunning ? (
             <button
               type="button"

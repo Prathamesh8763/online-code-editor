@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { STORAGE_KEY } from '../lib/storage';
+import { BrandLogo } from './BrandLogo';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -21,7 +22,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('StartCode ErrorBoundary caught an error:', error, info);
+    console.error('CodeKarle ErrorBoundary caught an error:', error, info);
   }
 
   private handleReload = () => {
@@ -45,6 +46,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <BrandLogo size={32} showWordmark className="mb-4" />
           <h1 className="text-lg font-semibold">Something went wrong</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
             The editor ran into an unexpected error. Your saved files are still stored in your
