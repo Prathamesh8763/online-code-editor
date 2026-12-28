@@ -173,4 +173,6 @@ online-code-editor/
 
 ## License
 
-License not yet selected. Confirm your preferred open-source license (commonly **MIT**) before adding a `LICENSE` file.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 Prathamesh8763.
